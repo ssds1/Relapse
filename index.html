@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PS5 - Relapse Host</title>
+  <title>PS5 / PS4 - Relapse Host</title>
   
   <!-- التحميل المسبق للسكربتات الحساسة لضمان الاستقرار والسرعة -->
   <link rel="preload" href="./src/firmware.js" as="script">
@@ -27,6 +27,35 @@
       justify-content: center;
       overflow: hidden;
       position: relative;
+    }
+
+    .platform-switch {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 18px;
+      z-index: 3;
+    }
+
+    .platform-btn {
+      text-decoration: none;
+      color: #ffffff;
+      background: rgba(15, 20, 30, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      transition: 0.2s ease;
+    }
+
+    .platform-btn:hover {
+      border-color: #00ffcc;
+      box-shadow: 0 0 12px rgba(0, 255, 204, 0.35);
+    }
+
+    .platform-btn.active {
+      border-color: #00a8ff;
+      box-shadow: 0 0 12px rgba(0, 168, 255, 0.35);
     }
 
     .header {
@@ -117,6 +146,12 @@
 
   <!-- القطة المتحركة اللطيفة -->
   <div class="cute-cat">🐱</div>
+
+  <!-- أزرار التبديل بين PS5 و PS4 -->
+  <div class="platform-switch">
+    <a class="platform-btn active" href="./index.html">PS5 Host</a>
+    <a class="platform-btn" href="./ps4/">PS4 Host</a>
+  </div>
 
   <div class="header">
     <h1>PS5 RELAPSE</h1>
