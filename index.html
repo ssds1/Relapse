@@ -69,7 +69,6 @@
       white-space: pre-wrap;
       word-wrap: break-word;
       z-index: 2;
-      margin-bottom: 20px; /* مسافة أسفل الكونسول */
     }
 
     .footer {
@@ -78,25 +77,6 @@
       color: #556270;
       letter-spacing: 0.5px;
       z-index: 2;
-    }
-
-    /* تنسيق زر OnionHEN */
-    .payload-btn {
-      background: #00a8ff;
-      color: white;
-      border: none;
-      padding: 12px 30px;
-      font-size: 1.1rem;
-      border-radius: 8px;
-      cursor: pointer;
-      box-shadow: 0 0 15px rgba(0, 168, 255, 0.4);
-      transition: all 0.3s ease;
-      z-index: 2;
-    }
-
-    .payload-btn:hover {
-      background: #0088cc;
-      box-shadow: 0 0 25px rgba(0, 168, 255, 0.8);
     }
 
     /* تصميم ولعبة حركة القطة اللطيفة في الأسفل */
@@ -112,11 +92,24 @@
     }
 
     @keyframes walkCat {
-      0% { left: -60px; transform: scaleX(1); }
-      49% { transform: scaleX(1); }
-      50% { left: calc(100% + 20px); transform: scaleX(-1); }
-      99% { transform: scaleX(-1); }
-      100% { left: -60px; transform: scaleX(1); }
+      0% {
+        left: -60px;
+        transform: scaleX(1);
+      }
+      49% {
+        transform: scaleX(1);
+      }
+      50% {
+        left: calc(100% + 20px);
+        transform: scaleX(-1);
+      }
+      99% {
+        transform: scaleX(-1);
+      }
+      100% {
+        left: -60px;
+        transform: scaleX(1);
+      }
     }
   </style>
 </head>
@@ -132,9 +125,6 @@
 
   <div id="console">Initializing Stable Environment...</div>
 
-  <!-- زر اختيار حمولة OnionHEN -->
-  <button id="btnOnionHEN" class="payload-btn">Inject OnionHEN</button>
-
   <div class="footer">Optimized for Stability</div>
 
   <!-- السكربتات الأساسية مرتبة بالتسلسل الصحيح لضمان الاستقرار -->
@@ -143,28 +133,5 @@
   <script src="./src/rop.js"></script>
   <script src="./src/main.js"></script>
   <script type="module" src="./src/site.js"></script>
-
-  <!-- ربط الزر بالكود المسؤول عن التحميل -->
-  <script>
-    document.getElementById("btnOnionHEN").addEventListener("click", function() {
-        // التحقق من وجود دالة الإرسال في الملفات الأخرى
-        if (typeof sendPayloadToPort === "function") {
-            sendPayloadToPort("payloads/OnionHEN.elf");
-        } else {
-            // إذا لم تكن الدالة موجودة، نستخدم fetch كحل بديل
-            fetch("payloads/OnionHEN.elf")
-              .then(response => response.arrayBuffer())
-              .then(buffer => {
-                  // كود إرسال البيانات إلى المنفذ 9021 (يتطلب معالجة خاصة)
-                  fetch('http://127.0.0.1:9021', { method: 'POST', body: buffer })
-                    .then(res => {
-                        if(res.ok) console.log("OnionHEN sent!");
-                        else console.log("Failed to send");
-                    });
-              })
-              .catch(err => console.error(err));
-        }
-    });
-  </script>
 </body>
-</html>
+</html> 
